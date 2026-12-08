@@ -17,14 +17,14 @@ public class ModKeyMappings {
             new KeyMapping("key.pixeltrance.k",
                     InputConstants.Type.KEYSYM,
                     GLFW.GLFW_KEY_K,
-                    "key.categories.misc");
+                    "key.categories.pixeltrance");
 
     // Custom keybind to check focus status
     public static final KeyMapping PRESS_L =
             new KeyMapping("key.pixeltrance.l",
                     InputConstants.Type.KEYSYM,
                     GLFW.GLFW_KEY_L,
-                    "key.categories.misc");
+                    "key.categories.pixeltrance");
 
     //public static final Lazy<KeyMapping> PRESS_L = Lazy.of(() -> KEY_MAPPING_L);
 
