@@ -22,6 +22,7 @@ import net.saderlane.pixeltrance.ai.ModActivities;
 import net.saderlane.pixeltrance.ai.goal.FocusLookGoal;
 import net.saderlane.pixeltrance.ai.goal.TranceFollowGoal;
 import net.saderlane.pixeltrance.command.FocusCommand;
+import net.saderlane.pixeltrance.command.SuggestCommand;
 import net.saderlane.pixeltrance.command.TranceCommand;
 import net.saderlane.pixeltrance.hypno.HypnoData;
 import net.saderlane.pixeltrance.networking.ClientPayloadHandler;
@@ -35,6 +36,7 @@ public class ModEvents {
     public static void onCommandsRegister(RegisterCommandsEvent event) {
         new TranceCommand(event.getDispatcher());
         new FocusCommand(event.getDispatcher());
+        new SuggestCommand(event.getDispatcher());
 
         ConfigCommand.register(event.getDispatcher());
     }

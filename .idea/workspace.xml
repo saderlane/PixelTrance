@@ -4,16 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="891a0ade-0a4f-4f85-a384-1c577ea55b5b" name="Changes" comment="villagers and other brain mobs are impacted by hypnotic sources">
-      <change afterPath="$PROJECT_DIR$/src/main/java/net/saderlane/pixeltrance/datagen/ModEntityTypeTagProvider.java" afterDir="false" />
+    <list default="true" id="891a0ade-0a4f-4f85-a384-1c577ea55b5b" name="Changes" comment="added a custom keybind section for pixeltrance keys">
+      <change afterPath="$PROJECT_DIR$/src/main/java/net/saderlane/pixeltrance/command/SuggestCommand.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ROADMAP.md" beforeDir="false" afterPath="$PROJECT_DIR$/ROADMAP.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gradle.properties" beforeDir="false" afterPath="$PROJECT_DIR$/gradle.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/saderlane/pixeltrance/ai/goal/FocusLookGoal.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/saderlane/pixeltrance/ai/goal/FocusLookGoal.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/saderlane/pixeltrance/datagen/DataGenerators.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/saderlane/pixeltrance/datagen/DataGenerators.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/net/saderlane/pixeltrance/event/ModEvents.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/saderlane/pixeltrance/event/ModEvents.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/saderlane/pixeltrance/hypno/HypnoTargeting.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/saderlane/pixeltrance/hypno/HypnoTargeting.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/saderlane/pixeltrance/util/ModTags.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/saderlane/pixeltrance/util/ModTags.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -105,6 +99,7 @@
     &quot;Notification.DisplayName-DoNotAsk-vcs.commit.finished&quot;: &quot;3 files committed&quot;,
     &quot;Notification.DoNotAsk-vcs.commit.finished&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
@@ -143,7 +138,7 @@
       <recent name="net.saderlane.pixeltrance.command" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.Client">
+  <component name="RunManager" selected="Application.Server">
     <configuration name="Client" type="Application" factoryName="Application">
       <option name="MAIN_CLASS_NAME" value="net.neoforged.devlaunch.Main" />
       <module name="PixelTrance.main" />
@@ -235,22 +230,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1779493865586</updated>
-    </task>
-    <task id="LOCAL-00025" summary="readme update">
-      <option name="closed" value="true" />
-      <created>1779772227630</created>
-      <option name="number" value="00025" />
-      <option name="presentableId" value="LOCAL-00025" />
-      <option name="project" value="LOCAL" />
-      <updated>1779772227630</updated>
-    </task>
-    <task id="LOCAL-00026" summary="added hover text for spiralite and pocket watch - added tags i guess?">
-      <option name="closed" value="true" />
-      <created>1779851212253</created>
-      <option name="number" value="00026" />
-      <option name="presentableId" value="LOCAL-00026" />
-      <option name="project" value="LOCAL" />
-      <updated>1779851212254</updated>
     </task>
     <task id="LOCAL-00027" summary="Added datagen">
       <option name="closed" value="true" />
@@ -628,7 +607,23 @@
       <option name="project" value="LOCAL" />
       <updated>1792873143175</updated>
     </task>
-    <option name="localTasksCounter" value="74" />
+    <task id="LOCAL-00074" summary="Finished simple mob interactions&#10;&#10;Added mob hypnosis blacklist&#10;Hypnosis Immune mobs:&#10;- Golems&#10;- Endermen&#10;- Warden&#10;- Bosses">
+      <option name="closed" value="true" />
+      <created>1792876821011</created>
+      <option name="number" value="00074" />
+      <option name="presentableId" value="LOCAL-00074" />
+      <option name="project" value="LOCAL" />
+      <updated>1792876821011</updated>
+    </task>
+    <task id="LOCAL-00075" summary="added a custom keybind section for pixeltrance keys">
+      <option name="closed" value="true" />
+      <created>1796700169226</created>
+      <option name="number" value="00075" />
+      <option name="presentableId" value="LOCAL-00075" />
+      <option name="project" value="LOCAL" />
+      <updated>1796700169226</updated>
+    </task>
+    <option name="localTasksCounter" value="76" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -646,8 +641,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="added trance and focus commands" />
-    <MESSAGE value="added comments and tweaked spiralite lamp trance/focus values" />
     <MESSAGE value="added custom hypnotized effect - currently just makes the player slower" />
     <MESSAGE value="added wave to trance bar when trance &gt;= 50" />
     <MESSAGE value="added pocket watch ticking" />
@@ -671,7 +664,9 @@
     <MESSAGE value="updating ymls for new github actions" />
     <MESSAGE value="fixed ymls to include the commit message when promoting to prod" />
     <MESSAGE value="villagers and other brain mobs are impacted by hypnotic sources" />
-    <option name="LAST_COMMIT_MESSAGE" value="villagers and other brain mobs are impacted by hypnotic sources" />
+    <MESSAGE value="Finished simple mob interactions&#10;&#10;Added mob hypnosis blacklist&#10;Hypnosis Immune mobs:&#10;- Golems&#10;- Endermen&#10;- Warden&#10;- Bosses" />
+    <MESSAGE value="added a custom keybind section for pixeltrance keys" />
+    <option name="LAST_COMMIT_MESSAGE" value="added a custom keybind section for pixeltrance keys" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
