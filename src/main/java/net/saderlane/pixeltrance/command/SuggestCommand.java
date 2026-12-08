@@ -9,17 +9,15 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.Entity;
-import net.neoforged.neoforge.attachment.AttachmentType;
-import net.saderlane.pixeltrance.dataattachment.ModData;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.saderlane.pixeltrance.hypno.HypnoData;
+import net.saderlane.pixeltrance.networking.packet.SuggestionS2C;
 
-import java.util.Collection;
 import java.util.Optional;
-import java.util.UUID;
-import java.util.function.Supplier;
 
 public class SuggestCommand {
+
+    private static int DURATION = 120;
 
     public SuggestCommand(CommandDispatcher<CommandSourceStack> dispatcher) {
 
@@ -53,10 +51,11 @@ public class SuggestCommand {
             if (targetHypnotized) {
                 context.getSource().sendSuccess(() ->
                         Component.literal(targetName + " hears " + message), false);
+                PacketDistributor.sendToPlayer(target, new SuggestionS2C(message, DURATION));
                 return 1;
             }
             else {
-                context.getSource().sendFailure(Component.literal(targetName + "heard nothing: Trance not completed."));
+                context.getSource().sendFailure(Component.literal(targetName + " heard nothing: Trance not completed."));
                 return 0;
             }
         }

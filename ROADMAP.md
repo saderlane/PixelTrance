@@ -67,7 +67,7 @@ These are mostly visual effects I will implement later as I want to move onto ac
 - [X] Vignette intensifies further
 - [ ] Display centered trance prompt
 - [ ] Follow inducer
-- [ ] Add `/suggest` command and make centered text appear
+- [X] Add `/suggest` command and make centered text appear
 
 ### Escape Mechanic (Struggle System)
 - [ ] Trance < 90

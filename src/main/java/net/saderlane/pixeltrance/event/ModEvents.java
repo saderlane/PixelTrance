@@ -27,6 +27,7 @@ import net.saderlane.pixeltrance.command.TranceCommand;
 import net.saderlane.pixeltrance.hypno.HypnoData;
 import net.saderlane.pixeltrance.networking.ClientPayloadHandler;
 import net.saderlane.pixeltrance.networking.packet.HypnoDataS2C;
+import net.saderlane.pixeltrance.networking.packet.SuggestionS2C;
 
 @EventBusSubscriber(modid = PixelTrance.MOD_ID)
 public class ModEvents {
@@ -51,6 +52,9 @@ public class ModEvents {
 
         registrar.playToClient(HypnoDataS2C.TYPE, HypnoDataS2C.STREAM_CODEC,
                 ClientPayloadHandler::HypnoDataSync2Cache);
+
+        registrar.playToClient(SuggestionS2C.TYPE, SuggestionS2C.STREAM_CODEC,
+                ClientPayloadHandler::SuggestionSync);
     }
 
 
