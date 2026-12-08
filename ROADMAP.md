@@ -115,6 +115,10 @@ These are mostly visual effects I will implement later as I want to move onto ac
 - [ ] Trance depth visuals (blur, fog, screen glow)
 - [ ] Automatic behaviors (nodding, frozen stare)
 - [ ] Visual posture changes under Focus Lock
+- [ ] Subliminal display styles
+  - Flashing text
+  - Several words at once in different parts of the screen
+  - Lets mobs/blocks each have their own subliminal behavior
 
 ---
 

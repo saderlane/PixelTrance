@@ -30,6 +30,7 @@ import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.saderlane.pixeltrance.PixelTrance;
 import net.saderlane.pixeltrance.block.custom.SpiraliteLampBlock;
 import net.saderlane.pixeltrance.client.ClientHypnoCache;
+import net.saderlane.pixeltrance.client.ClientSubliminals;
 import net.saderlane.pixeltrance.hypno.HypnoTargeting;
 import net.saderlane.pixeltrance.sound.ModSounds;
 import net.saderlane.pixeltrance.util.ModKeyMappings;
@@ -73,15 +74,7 @@ public class ClientEvents {
 
     // Subliminal variables
     private static boolean LAMP_SUBLIMINAL = false;
-    private static float TRANSPARENCY = 0;
     private static final int SUBLIMINAL_START = 50;
-    private static final String[] SUBLIMINALS = {
-            "SLEEP",
-            "DROP",
-            "DEEPER",
-            "FALL"
-    };
-    private static String CURRENT_SUBLIMINAL = SUBLIMINALS[0];
 
 
     // Building non-infinite ear fucking for binaural
@@ -133,49 +126,11 @@ public class ClientEvents {
 
             }
         }
-        // Only re-roll the word while it's invisible, so it stays locked once it starts fading in
-        if (TRANSPARENCY == 0f) {
-            CURRENT_SUBLIMINAL = SUBLIMINALS[player.getRandom().nextInt(SUBLIMINALS.length)];
-        }
-
-        TRANSPARENCY = Mth.approach(TRANSPARENCY, LAMP_SUBLIMINAL ? 1f : 0f, 0.05f);
-    }
-
-    private static void renderSubliminalText(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
-        float trance = ClientHypnoCache.getTrance();
-
-        String subliminal = CURRENT_SUBLIMINAL; // Chosen in the tick, not per frame
-
-        Font font = Minecraft.getInstance().font;
-
-        if (TRANSPARENCY < 0.02f) return;
-
-        int x = guiGraphics.guiWidth() / 2 - font.width(subliminal) / 2; // Start half the text's width left of center
-        int y = guiGraphics.guiHeight() / 2;
-
-        double waveStrength = Math.clamp((trance - WAVE_TRIGGER) / 40.0, 0.0, 1.0);
-
-        int color = FastColor.ARGB32.color((int) (TRANSPARENCY * 255), 170, 0, 255);
-
-        double time = System.nanoTime() / 1_000_000_000.0; // Seconds
 
 
-        for (int i = 0; i < subliminal.length(); i++) {
-            String letter = String.valueOf(subliminal.charAt(i));
-            int letterY = y; // Fresh copy per letter so offsets don't stack
-
-            if (waveStrength > 0.0) {
-                double phase = time * WAVE_SPEED + i * WAVE_STEP;
-                letterY += (int) Math.round(Math.sin(phase) * WAVE_AMP * waveStrength);
-            }
-
-            guiGraphics.drawString(font, letter, x, letterY, color);
-
-            x += font.width(letter);
-        }
+        ClientSubliminals.tick(LAMP_SUBLIMINAL, player.getRandom());
 
     }
-
 
     private static void updateTranceSound(float trance) {
         boolean isInTrance = trance >= 50;
@@ -204,7 +159,7 @@ public class ClientEvents {
         event.registerAbove(VanillaGuiLayers.CAMERA_OVERLAYS, ResourceLocation.fromNamespaceAndPath(PixelTrance.MOD_ID, "trance_vignette"),
                 ClientEvents::renderTranceVignette);
         event.registerAbove(VanillaGuiLayers.CAMERA_OVERLAYS, ResourceLocation.fromNamespaceAndPath(PixelTrance.MOD_ID, "subliminal"),
-                ClientEvents::renderSubliminalText);
+                ClientSubliminals::renderSubliminalText);
     }
 
 
@@ -281,6 +236,8 @@ public class ClientEvents {
     public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
         ClientHypnoCache.clear(); //clear hypno cache
         updateTranceSound(0); //Kill the sound when logging out
+        ClientSubliminals.clear();
+
     }
 
     // When the player dies and respawns
@@ -288,6 +245,7 @@ public class ClientEvents {
     public static void onRespawn(ClientPlayerNetworkEvent.Clone event) {
         ClientHypnoCache.clear(); //clear hypno cache
         updateTranceSound(0); // Kill the sound on respawn
+        ClientSubliminals.clear();
     }
 
 
