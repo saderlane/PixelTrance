@@ -26,7 +26,7 @@ Authors:
 
 ## Installation
 
-1. Download `PixelTrance-<MC_VERSION>-fabric-<VERSION>.jar` and add to your `mods` folder
+1. Download `PixelTrance-<MC_VERSION>-neoforge-<VERSION>.jar` and add to your `mods` folder
    - Typically found in `C:\Users\<USER>\AppData\Roaming\.minecraft`
 2. Run Minecraft
 3. Enjoy!

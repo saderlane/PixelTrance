@@ -23,12 +23,14 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(ModBlocks.SPIRALITE_BLOCK.get())
                 .add(ModBlocks.SPIRALITE_ORE.get())
-                .add(ModBlocks.DEEPSLATE_SPIRALITE_ORE.get());
+                .add(ModBlocks.DEEPSLATE_SPIRALITE_ORE.get())
+                .add(ModBlocks.SPIRALITE_LAMP.get());
 
         tag(BlockTags.NEEDS_IRON_TOOL)
                 .add(ModBlocks.SPIRALITE_BLOCK.get())
                 .add(ModBlocks.SPIRALITE_ORE.get())
-                .add(ModBlocks.DEEPSLATE_SPIRALITE_ORE.get());
+                .add(ModBlocks.DEEPSLATE_SPIRALITE_ORE.get())
+                .add(ModBlocks.SPIRALITE_LAMP.get());
 
         tag(ModTags.Blocks.UNOBSTRUCTED_GAZE)
                 .addTag(Tags.Blocks.GLASS_BLOCKS_COLORLESS)

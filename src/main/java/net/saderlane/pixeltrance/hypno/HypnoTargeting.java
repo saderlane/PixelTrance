@@ -70,6 +70,8 @@ public class HypnoTargeting {
     public static boolean isValidSubject(LivingEntity candidate, BlockPos pos, Vec3 origin, float radius) {
         if (!candidate.isAlive() || candidate instanceof ArmorStand || candidate.isSpectator()) return false; // If the candidate is dead, return
 
+        if (candidate.getType().is(ModTags.EntityTypes.HYPNOSIS_IMMUNE)) return false; // If subject is immune
+
         if (candidate.distanceToSqr(origin) > radius * radius) return false; // Get sphere(scandelous) instead of box around holder
 
         return isLookingAt(candidate, pos);

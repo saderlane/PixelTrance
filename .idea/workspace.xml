@@ -4,11 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="891a0ade-0a4f-4f85-a384-1c577ea55b5b" name="Changes" comment="added suggest command - does nothing but has all the checks for target hypnotized and is fully tranced">
-      <change afterPath="$PROJECT_DIR$/src/main/java/net/saderlane/pixeltrance/client/ClientSubliminals.java" afterDir="false" />
+    <list default="true" id="891a0ade-0a4f-4f85-a384-1c577ea55b5b" name="Changes" comment="Added working suggestion command&#10;`/suggest &lt;playerName&gt; &lt;message&gt;`">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ROADMAP.md" beforeDir="false" afterPath="$PROJECT_DIR$/ROADMAP.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/saderlane/pixeltrance/event/ClientEvents.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/saderlane/pixeltrance/event/ClientEvents.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/generated/resources/data/minecraft/tags/block/mineable/pickaxe.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/generated/resources/data/minecraft/tags/block/mineable/pickaxe.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/generated/resources/data/minecraft/tags/block/needs_iron_tool.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/generated/resources/data/minecraft/tags/block/needs_iron_tool.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/saderlane/pixeltrance/datagen/ModBlockTagProvider.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/saderlane/pixeltrance/datagen/ModBlockTagProvider.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/saderlane/pixeltrance/event/ModEvents.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/saderlane/pixeltrance/event/ModEvents.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/saderlane/pixeltrance/hypno/HypnoTargeting.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/saderlane/pixeltrance/hypno/HypnoTargeting.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -139,7 +142,7 @@
       <recent name="net.saderlane.pixeltrance.command" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.Client2">
+  <component name="RunManager" selected="Application.Client">
     <configuration name="Client" type="Application" factoryName="Application">
       <option name="MAIN_CLASS_NAME" value="net.neoforged.devlaunch.Main" />
       <module name="PixelTrance.main" />
@@ -231,22 +234,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1779493865586</updated>
-    </task>
-    <task id="LOCAL-00028" summary="Added datagen">
-      <option name="closed" value="true" />
-      <created>1779854427822</created>
-      <option name="number" value="00028" />
-      <option name="presentableId" value="LOCAL-00028" />
-      <option name="project" value="LOCAL" />
-      <updated>1779854427822</updated>
-    </task>
-    <task id="LOCAL-00029" summary="Sets pocket watch ticking = false if it is taken out of the player's main or offhand">
-      <option name="closed" value="true" />
-      <created>1779854970122</created>
-      <option name="number" value="00029" />
-      <option name="presentableId" value="LOCAL-00029" />
-      <option name="project" value="LOCAL" />
-      <updated>1779854970122</updated>
     </task>
     <task id="LOCAL-00030" summary="added some debug clarity">
       <option name="closed" value="true" />
@@ -624,7 +611,23 @@
       <option name="project" value="LOCAL" />
       <updated>1796703708581</updated>
     </task>
-    <option name="localTasksCounter" value="77" />
+    <task id="LOCAL-00077" summary="moved the subliminal renderer to its own class to avoid duplicating it - took fucking forever&#10;got base logic for custom strings to render (instead of just the random list)">
+      <option name="closed" value="true" />
+      <created>1796706660803</created>
+      <option name="number" value="00077" />
+      <option name="presentableId" value="LOCAL-00077" />
+      <option name="project" value="LOCAL" />
+      <updated>1796706660803</updated>
+    </task>
+    <task id="LOCAL-00078" summary="Added working suggestion command&#10;`/suggest &lt;playerName&gt; &lt;message&gt;`">
+      <option name="closed" value="true" />
+      <created>1796707607074</created>
+      <option name="number" value="00078" />
+      <option name="presentableId" value="LOCAL-00078" />
+      <option name="project" value="LOCAL" />
+      <updated>1796707607074</updated>
+    </task>
+    <option name="localTasksCounter" value="79" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -635,15 +638,25 @@
       <map>
         <entry key="MAIN">
           <value>
-            <State />
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="origin/dev" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
           </value>
         </entry>
       </map>
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="added wave to trance bar when trance &gt;= 50" />
-    <MESSAGE value="added pocket watch ticking" />
     <MESSAGE value="added binaural sound effect" />
     <MESSAGE value="fixed issue with focus decaying while being influenced" />
     <MESSAGE value="fixed audio not playing and tweaked values" />
@@ -667,7 +680,9 @@
     <MESSAGE value="Finished simple mob interactions&#10;&#10;Added mob hypnosis blacklist&#10;Hypnosis Immune mobs:&#10;- Golems&#10;- Endermen&#10;- Warden&#10;- Bosses" />
     <MESSAGE value="added a custom keybind section for pixeltrance keys" />
     <MESSAGE value="added suggest command - does nothing but has all the checks for target hypnotized and is fully tranced" />
-    <option name="LAST_COMMIT_MESSAGE" value="added suggest command - does nothing but has all the checks for target hypnotized and is fully tranced" />
+    <MESSAGE value="moved the subliminal renderer to its own class to avoid duplicating it - took fucking forever&#10;got base logic for custom strings to render (instead of just the random list)" />
+    <MESSAGE value="Added working suggestion command&#10;`/suggest &lt;playerName&gt; &lt;message&gt;`" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added working suggestion command&#10;`/suggest &lt;playerName&gt; &lt;message&gt;`" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

@@ -101,5 +101,23 @@ public class ModEvents {
         if (event.getEntity() instanceof ServerPlayer player) HypnoData.sync(player);
     }
 
+    @SubscribeEvent
+    public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            HypnoData.setTrance(player,0);
+            HypnoData.setFocus(player,0);
+            HypnoData.sync(player);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            HypnoData.setTrance(player,0);
+            HypnoData.setFocus(player,0);
+            HypnoData.sync(player);
+        }
+    }
+
 
 }
